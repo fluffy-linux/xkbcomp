@@ -588,7 +588,7 @@ MergeKeys(SymbolsInfo * info, KeyInfo * into, KeyInfo * from)
         into->groupInfo = from->groupInfo;
         into->defs.defined |= _Key_GroupInfo;
     }
-    if (collide)
+    if (collide && (warningLevel > 0))
     {
         WARN("Symbol map for key %s redefined\n",
               longText(into->name, XkbMessage));
@@ -1537,10 +1537,13 @@ SetExplicitGroup(SymbolsInfo * info, KeyInfo * key)
     if ((key->typesDefined | key->symsDefined | key->actsDefined) & ~1)
     {
         int i;
-        WARN("For the map %s an explicit group specified\n", info->name);
-        WARN("but key %s has more than one group defined\n",
-              longText(key->name, XkbMessage));
-        ACTION("All groups except first one will be ignored\n");
+        if (warningLevel > 0)
+        {
+            WARN("For map %s an explicit group is specified\n", info->name);
+            WARN("but key %s has more than one group defined\n",
+                  longText(key->name, XkbMessage));
+            ACTION("All groups except first one will be ignored\n");
+        }
         for (i = 1; i < XkbNumKbdGroups; i++)
         {
             key->numLevels[i] = 0;
