@@ -168,7 +168,7 @@ typedef struct _Expr
         unsigned uval;
         int ival;
         char keyName[5];
-        Opaque ptr;
+        void *ptr;
     } value;
 } ExprDef;
 

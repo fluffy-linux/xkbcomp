@@ -47,13 +47,6 @@
 
 /***====================================================================***/
 
-#ifndef OPAQUE_DEFINED
-typedef void *Opaque;
-#endif
-#ifndef NullOpaque
-#define	NullOpaque	((Opaque)NULL)
-#endif
-
 #ifndef BOOLEAN_DEFINED
 typedef char Boolean;
 #endif
