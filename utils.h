@@ -76,9 +76,10 @@ typedef int Comparison;
 
 /***====================================================================***/
 
-extern Opaque uRealloc(Opaque /* old */ ,
-                       unsigned /* newSize */
-    );
+#ifndef HAVE_REALLOCARRAY
+#define reallocarray(p, n, s) realloc(p, (n) * (s))
+#endif
+
 extern Opaque uRecalloc(Opaque /* old */ ,
                         unsigned /* nOld */ ,
                         unsigned /* nNew */ ,
@@ -87,7 +88,6 @@ extern Opaque uRecalloc(Opaque /* old */ ,
 extern void uFree(Opaque        /* ptr */
     );
 
-#define	uTypedRealloc(pO,n,t)	((t *)uRealloc((Opaque)pO,((unsigned)n)*sizeof(t)))
 #define	uTypedRecalloc(pO,o,n,t) ((t *)uRecalloc((Opaque)pO,((unsigned)o),((unsigned)n),sizeof(t)))
 
 /***====================================================================***/

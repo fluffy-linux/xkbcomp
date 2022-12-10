@@ -34,17 +34,6 @@
 /***====================================================================***/
 
 Opaque
-uRealloc(Opaque old, unsigned newSize)
-{
-    if (old == NULL)
-        return ((Opaque) malloc(newSize));
-    else
-        return ((Opaque) realloc((char *) old, newSize));
-}
-
-/***====================================================================***/
-
-Opaque
 uRecalloc(Opaque old, unsigned nOld, unsigned nNew, unsigned itemSize)
 {
     char *rtrn;
