@@ -637,7 +637,7 @@ FreeShapes(ShapeInfo * si, GeometryInfo * info)
     {
         if (tmp->outlines)
         {
-            register int i;
+            int i;
             for (i = 0; i < tmp->nOutlines; i++)
             {
                 if (tmp->outlines[i].points != NULL)
@@ -2923,7 +2923,7 @@ HandleGeometryFile(XkbFile * file,
 static Bool
 CopyShapeDef(Display * dpy, XkbGeometryPtr geom, ShapeInfo * si)
 {
-    register int i, n;
+    int i, n;
     XkbShapePtr shape;
     XkbOutlinePtr old_outline, outline;
     Atom name;
@@ -3405,7 +3405,7 @@ VerifyOverlayInfo(XkbGeometryPtr geom,
                   OverlayInfo * oi,
                   GeometryInfo * info, short rowMap[256], short rowSize[256])
 {
-    register OverlayKeyInfo *ki, *next;
+    OverlayKeyInfo *ki, *next;
     unsigned long oKey, uKey, sKey;
     XkbRowPtr row;
     XkbKeyPtr key;

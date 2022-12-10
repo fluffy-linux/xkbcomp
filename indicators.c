@@ -418,7 +418,7 @@ CopyIndicatorMapDefs(XkbFileInfo * result, LEDInfo * leds,
         }
         else
         {
-            register XkbIndicatorMapPtr im;
+            XkbIndicatorMapPtr im;
             im = &xkb->indicators->maps[led->indicator - 1];
             im->flags = led->flags;
             im->which_groups = led->which_groups;
@@ -445,8 +445,8 @@ BindIndicators(XkbFileInfo * result,
                Bool force, LEDInfo * unbound, LEDInfo ** unboundRtrn)
 {
     XkbDescPtr xkb;
-    register int i;
-    register LEDInfo *led, *next, *last;
+    int i;
+    LEDInfo *led, *next, *last;
 
     xkb = result->xkb;
     if (xkb->names != NULL)

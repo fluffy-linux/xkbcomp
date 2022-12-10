@@ -158,7 +158,7 @@ SimpleLookup(XPointer priv,
              Atom elem, Atom field, unsigned type, ExprResult * val_rtrn)
 {
     LookupEntry *entry;
-    register char *str;
+    char *str;
 
     if ((priv == NULL) ||
         (field == None) || (elem != None) ||
@@ -185,7 +185,7 @@ Bool
 RadioLookup(XPointer priv,
             Atom elem, Atom field, unsigned type, ExprResult * val_rtrn)
 {
-    register char *str;
+    char *str;
     int rg;
 
     if ((field == None) || (elem != None) || (type != TypeInt))
@@ -214,7 +214,7 @@ TableLookup(XPointer priv,
             Atom elem, Atom field, unsigned type, ExprResult * val_rtrn)
 {
     LookupTable *tbl = (LookupTable *) priv;
-    register char *str;
+    char *str;
 
     if ((priv == NULL) || (field == None) || (type != TypeInt))
         return False;
@@ -487,7 +487,7 @@ ExprResolveFloat(ExprDef * expr,
     case ExprValue:
         if (expr->type == TypeString)
         {
-            register char *str;
+            char *str;
             str = XkbAtomGetString(NULL, expr->value.str);
             if ((str != NULL) && (strlen(str) == 1))
             {
@@ -600,7 +600,7 @@ ExprResolveInteger(ExprDef * expr,
     case ExprValue:
         if (expr->type == TypeString)
         {
-            register char *str;
+            char *str;
             str = XkbAtomGetString(NULL, expr->value.str);
             if (str != NULL)
                 switch (strlen(str))

@@ -401,7 +401,7 @@ Status
 ComputeKbdDefaults(XkbDescPtr xkb)
 {
     Status rtrn;
-    register int i, tmp, nUnknown;
+    int i, tmp, nUnknown;
     KeyNameDesc *name;
     KeySym *syms;
     char tmpname[XkbKeyNameLength + 1];
@@ -494,7 +494,7 @@ FindNamedKey(XkbDescPtr xkb,
              unsigned int *kc_rtrn,
              Bool use_aliases, Bool create, int start_from)
 {
-    register unsigned n;
+    unsigned n;
 
     if (start_from < xkb->min_key_code)
     {
@@ -565,7 +565,7 @@ Bool
 FindKeyNameForAlias(XkbDescPtr xkb, unsigned long lname,
                     unsigned long *real_name)
 {
-    register int i;
+    int i;
     char name[XkbKeyNameLength + 1];
 
     if (xkb && xkb->geom && xkb->geom->key_aliases)

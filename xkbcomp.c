@@ -214,7 +214,7 @@ setVerboseFlags(char *str)
 static Bool
 parseArgs(int argc, char *argv[])
 {
-    register int i, tmp;
+    int i, tmp;
 
     i = strlen(argv[0]);
     tmp = strlen("xkblist");

@@ -372,7 +372,7 @@ CheckModifierField(XkbDescPtr xkb,
 
     if (value->op == ExprIdent)
     {
-        register char *valStr;
+        char *valStr;
         valStr = XkbAtomGetString(NULL, value->value.str);
         if (valStr && ((uStrCaseCmp(valStr, "usemodmapmods") == 0) ||
                        (uStrCaseCmp(valStr, "modmapmods") == 0)))
@@ -1324,7 +1324,7 @@ HandleActionDef(ExprDef * def,
                 XkbAnyAction * action, unsigned mergeMode, ActionInfo * info)
 {
     ExprDef *arg;
-    register char *str;
+    char *str;
     unsigned tmp, hndlrType;
 
     if (!actionsInitialized)

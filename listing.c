@@ -197,7 +197,7 @@ AddListing(char *file, char *map)
 static void
 ListFile(FILE * outFile, char *fileName, XkbFile * map)
 {
-    register unsigned flags;
+    unsigned flags;
     char *mapName;
 
     flags = map->flags;
