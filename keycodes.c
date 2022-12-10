@@ -276,9 +276,9 @@ ClearKeyNamesInfo(KeyNamesInfo * info)
     info->computedMin = 256;
     info->effectiveMin = 8;
     info->effectiveMax = 255;
-    bzero((char *) info->names, sizeof(info->names));
-    bzero((char *) info->files, sizeof(info->files));
-    bzero((char *) info->has_alt_forms, sizeof(info->has_alt_forms));
+    bzero(info->names, sizeof(info->names));
+    bzero(info->files, sizeof(info->files));
+    bzero(info->has_alt_forms, sizeof(info->has_alt_forms));
     if (info->leds)
         ClearIndicatorNameInfo(info->leds, info);
     if (info->aliases)

@@ -273,7 +273,7 @@ FreeSymbolsInfo(SymbolsInfo * info)
         ClearAliases(&info->aliases);
         info->aliases = NULL;
     }
-    bzero((char *) info, sizeof(SymbolsInfo));
+    bzero(info, sizeof(SymbolsInfo));
     return;
 }
 
