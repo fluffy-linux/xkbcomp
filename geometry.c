@@ -2569,12 +2569,15 @@ HandleOverlayDef(OverlayDef * def,
          keyDef = (OverlayKeyDef *) keyDef->common.next)
     {
         key = uTypedCalloc(1, OverlayKeyInfo);
-        if ((!key) && warningLevel > 0)
+        if (!key)
         {
-            WSGO("Couldn't allocate OverlayKeyInfo\n");
-            ACTION("Overlay %s for section %s will be incomplete\n",
-                    XkbAtomText(info->dpy, ol.name, XkbMessage),
-                    scText(info->dpy, si));
+            if (warningLevel > 0)
+            {
+                WSGO("Couldn't allocate OverlayKeyInfo\n");
+                ACTION("Overlay %s for section %s will be incomplete\n",
+                        XkbAtomText(info->dpy, ol.name, XkbMessage),
+                        scText(info->dpy, si));
+            }
             return False;
         }
         strncpy(key->over, keyDef->over, XkbKeyNameLength);
