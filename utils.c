@@ -118,10 +118,9 @@ uSetDebugFile(char *name)
 void
 uDebug(char *s, ...)
 {
-    int i;
     va_list args;
 
-    for (i = (uDebugIndentLevel * uDebugIndentSize); i > 0; i--)
+    for (int i = (uDebugIndentLevel * uDebugIndentSize); i > 0; i--)
     {
         putc(' ', uDebugFile);
     }

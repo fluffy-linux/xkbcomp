@@ -465,8 +465,7 @@ parseArgs(int argc, char *argv[])
             }
             else
             {
-                char *tmp2;
-                for (tmp2 = argv[i]; (*tmp2 != '\0'); tmp2++)
+                for (char *tmp2 = argv[i]; (*tmp2 != '\0'); tmp2++)
                 {
                     switch (*tmp2)
                     {
