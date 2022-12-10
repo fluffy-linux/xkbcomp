@@ -321,7 +321,7 @@ XkbAddFileToCache(char *name, unsigned type, char *path, void *data)
             return old;
         }
     }
-    entry = uTypedAlloc(FileCacheEntry);
+    entry = malloc(sizeof(FileCacheEntry));
     if (entry != NULL)
     {
         *entry = (FileCacheEntry) {

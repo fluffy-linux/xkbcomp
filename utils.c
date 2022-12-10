@@ -30,13 +30,6 @@
 #include	<stdlib.h>
 #include	<stdarg.h>
 
-/***====================================================================***/
-
-Opaque
-uAlloc(unsigned size)
-{
-    return ((Opaque) malloc(size));
-}
 
 /***====================================================================***/
 
@@ -315,7 +308,7 @@ uStringDup(const char *str)
 
     if (str == NULL)
         return NULL;
-    rtrn = (char *) uAlloc(strlen(str) + 1);
+    rtrn = malloc(strlen(str) + 1);
     strcpy(rtrn, str);
     return rtrn;
 }

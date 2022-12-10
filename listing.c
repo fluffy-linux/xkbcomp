@@ -311,7 +311,7 @@ AddDirectory(char *head, char *ptrn, char *rest, char *map)
         if (ptrn && (!XkbNameMatchesPattern(filename, ptrn)))
             continue;
         tmpsize = (head ? strlen(head) : 0) + strlen(filename) + 2;
-        tmp = uAlloc(tmpsize);
+        tmp = malloc(tmpsize);
         if (!tmp)
             continue;
         snprintf(tmp, tmpsize, "%s%s%s",

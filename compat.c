@@ -161,7 +161,7 @@ NextInterp(CompatInfo * info)
 {
     SymInterpInfo *si;
 
-    si = uTypedAlloc(SymInterpInfo);
+    si = malloc(sizeof(SymInterpInfo));
     if (si)
     {
         bzero((char *) si, sizeof(SymInterpInfo));

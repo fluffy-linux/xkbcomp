@@ -117,7 +117,7 @@ NextIndicatorName(KeyNamesInfo * info)
 {
     IndicatorNameInfo *ii;
 
-    ii = uTypedAlloc(IndicatorNameInfo);
+    ii = malloc(sizeof(IndicatorNameInfo));
     if (ii)
     {
         InitIndicatorNameInfo(ii, info);

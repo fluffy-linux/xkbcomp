@@ -147,7 +147,7 @@ AddIndicatorMap(LEDInfo * oldLEDs, LEDInfo * new)
             last = old;
     }
     /* new definition */
-    old = uTypedAlloc(LEDInfo);
+    old = malloc(sizeof(LEDInfo));
     if (!old)
     {
         WSGO("Couldn't allocate indicator map\n");

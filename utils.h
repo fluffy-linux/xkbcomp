@@ -29,15 +29,17 @@
 
 /***====================================================================***/
 
+#ifdef HAVE_CONFIG_H
+#include "config.h"
+#endif
+
 #include 	<stdio.h>
+#include 	<stdlib.h>
 #include	<X11/Xos.h>
 #include	<X11/Xfuncproto.h>
 #include	<X11/Xfuncs.h>
 
 #include <stddef.h>
-#ifdef HAVE_CONFIG_H
-#include "config.h"
-#endif
 
 #ifndef NUL
 #define	NUL	'\0'
@@ -74,8 +76,6 @@ typedef int Comparison;
 
 /***====================================================================***/
 
-extern Opaque uAlloc(unsigned   /* size */
-    );
 extern Opaque uCalloc(unsigned /* n */ ,
                       unsigned  /* size */
     );
@@ -90,7 +90,6 @@ extern Opaque uRecalloc(Opaque /* old */ ,
 extern void uFree(Opaque        /* ptr */
     );
 
-#define	uTypedAlloc(t)		((t *)uAlloc((unsigned)sizeof(t)))
 #define	uTypedCalloc(n,t)	((t *)uCalloc((unsigned)n,(unsigned)sizeof(t)))
 #define	uTypedRealloc(pO,n,t)	((t *)uRealloc((Opaque)pO,((unsigned)n)*sizeof(t)))
 #define	uTypedRecalloc(pO,o,n,t) ((t *)uRecalloc((Opaque)pO,((unsigned)o),((unsigned)n),sizeof(t)))

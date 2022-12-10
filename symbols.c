@@ -682,7 +682,7 @@ AddModMapEntry(SymbolsInfo * info, ModMapEntry * new)
             return True;
         }
     }
-    mm = uTypedAlloc(ModMapEntry);
+    mm = malloc(sizeof(ModMapEntry));
     if (mm == NULL)
     {
         WSGO("Could not allocate modifier map entry\n");

@@ -1449,7 +1449,7 @@ SetActionField(XkbDescPtr xkb,
     if (!actionsInitialized)
         ActionsInit();
 
-    new = uTypedAlloc(ActionInfo);
+    new = malloc(sizeof(ActionInfo));
     if (new == NULL)
     {
         WSGO("Couldn't allocate space for action default\n");
