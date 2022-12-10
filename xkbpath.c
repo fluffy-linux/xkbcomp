@@ -182,11 +182,8 @@ XkbClearIncludePath(void)
     {
         for (int i = 0; i < nPathEntries; i++)
         {
-            if (includePath[i] != NULL)
-            {
-                free(includePath[i]);
-                includePath[i] = NULL;
-            }
+            free(includePath[i]);
+            includePath[i] = NULL;
         }
         nPathEntries = 0;
     }

@@ -770,15 +770,11 @@ IncludeCreate(char *str, unsigned merge)
     while (first)
     {
         incl = first->next;
-        if (first->file)
-            free(first->file);
-        if (first->map)
-            free(first->map);
-        if (first->modifier)
-            free(first->modifier);
-        if (first->path)
-            free(first->path);
-        first->file = first->map = first->path = NULL;
+        free(first->file);
+        free(first->map);
+        free(first->modifier);
+        free(first->path);
+        first->file = first->map = first->modifier = first->path = NULL;
         free(first);
         first = incl;
     }
