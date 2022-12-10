@@ -76,9 +76,6 @@ typedef int Comparison;
 
 /***====================================================================***/
 
-extern Opaque uCalloc(unsigned /* n */ ,
-                      unsigned  /* size */
-    );
 extern Opaque uRealloc(Opaque /* old */ ,
                        unsigned /* newSize */
     );
@@ -90,7 +87,6 @@ extern Opaque uRecalloc(Opaque /* old */ ,
 extern void uFree(Opaque        /* ptr */
     );
 
-#define	uTypedCalloc(n,t)	((t *)uCalloc((unsigned)n,(unsigned)sizeof(t)))
 #define	uTypedRealloc(pO,n,t)	((t *)uRealloc((Opaque)pO,((unsigned)n)*sizeof(t)))
 #define	uTypedRecalloc(pO,o,n,t) ((t *)uRecalloc((Opaque)pO,((unsigned)o),((unsigned)n),sizeof(t)))
 

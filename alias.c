@@ -103,7 +103,7 @@ HandleAliasDef(KeyAliasDef * def,
             return True;
         }
     }
-    info = uTypedCalloc(1, AliasInfo);
+    info = calloc(1, sizeof(AliasInfo));
     if (info == NULL)
     {
         WSGO("Allocation failure in HandleAliasDef\n");

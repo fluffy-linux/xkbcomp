@@ -435,7 +435,7 @@ CreateKeysymList(char *sym)
     {
         def->value.list.nSyms = 1;
         def->value.list.szSyms = 4;
-        def->value.list.syms = uTypedCalloc(4, char *);
+        def->value.list.syms = calloc(4, sizeof(char *));
         if (def->value.list.syms != NULL)
         {
             def->value.list.syms[0] = sym;

@@ -34,14 +34,6 @@
 /***====================================================================***/
 
 Opaque
-uCalloc(unsigned n, unsigned size)
-{
-    return ((Opaque) calloc(n, size));
-}
-
-/***====================================================================***/
-
-Opaque
 uRealloc(Opaque old, unsigned newSize)
 {
     if (old == NULL)
