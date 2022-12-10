@@ -318,13 +318,13 @@ AddDirectory(char *head, char *ptrn, char *rest, char *map)
                  (head ? head : ""), (head ? "/" : ""), filename);
         if (stat(tmp, &sbuf) < 0)
         {
-            uFree(tmp);
+            free(tmp);
             continue;
         }
         if (((rest != NULL) && (!S_ISDIR(sbuf.st_mode))) ||
             ((map != NULL) && (S_ISDIR(sbuf.st_mode))))
         {
-            uFree(tmp);
+            free(tmp);
             continue;
         }
         if (S_ISDIR(sbuf.st_mode))

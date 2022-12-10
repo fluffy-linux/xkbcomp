@@ -90,9 +90,6 @@ extern void *uRecalloc(void * /* old */ ,
     );
 #endif
 
-extern void uFree(Opaque        /* ptr */
-    );
-
 /***====================================================================***/
 
 extern Boolean uSetErrorFile(char *     /* name */
