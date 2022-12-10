@@ -367,12 +367,13 @@ ExprResolveModMask(ExprDef * expr,
                    ExprResult * val_rtrn,
                    IdentLookupFunc lookup, XPointer lookupPriv)
 {
-    LookupPriv priv;
+    LookupPriv priv = {
+        .priv = NULL,
+        .chain = lookup,
+        .chainPriv = lookupPriv
+    };
 
-    priv.priv = NULL;
-    priv.chain = lookup;
-    priv.chainPriv = lookupPriv;
-    return ExprResolveMask(expr, val_rtrn, LookupModMask, (XPointer) & priv);
+    return ExprResolveMask(expr, val_rtrn, LookupModMask, (XPointer) &priv);
 }
 
 int
