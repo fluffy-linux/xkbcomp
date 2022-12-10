@@ -240,10 +240,9 @@ NextKeyType(KeyTypesInfo * info)
 {
     KeyTypeInfo *type;
 
-    type = malloc(sizeof(KeyTypeInfo));
+    type = calloc(1, sizeof(KeyTypeInfo));
     if (type != NULL)
     {
-        bzero(type, sizeof(KeyTypeInfo));
         type->defs.fileID = info->fileID;
         type->dpy = info->dpy;
         info->types = (KeyTypeInfo *) AddCommonInfo(&info->types->defs,

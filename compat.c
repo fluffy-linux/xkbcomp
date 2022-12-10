@@ -158,10 +158,9 @@ NextInterp(CompatInfo * info)
 {
     SymInterpInfo *si;
 
-    si = malloc(sizeof(SymInterpInfo));
+    si = calloc(1, sizeof(SymInterpInfo));
     if (si)
     {
-        bzero(si, sizeof(SymInterpInfo));
         info->interps =
             (SymInterpInfo *) AddCommonInfo(&info->interps->defs,
                                             (CommonInfo *) si);
