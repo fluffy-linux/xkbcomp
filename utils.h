@@ -85,7 +85,7 @@ extern void *uRecalloc(void * /* old */ ,
 
 /***====================================================================***/
 
-extern Boolean uSetErrorFile(char *     /* name */
+extern Boolean uSetErrorFile(const char * /* name */
     );
 
 #define INFO 			uInformation
@@ -120,13 +120,13 @@ uInformation(const char * /* s */ , ...
      extern void uInternalError(const char * /* s  */ , ...
     ) _X_ATTRIBUTE_PRINTF(1, 2);
 
-     extern void uSetPreErrorMessage(char *     /* msg */
+     extern void uSetPreErrorMessage(const char * /* msg */
     );
 
-     extern void uSetPostErrorMessage(char *    /* msg */
+     extern void uSetPostErrorMessage(const char * /* msg */
     );
 
-     extern void uSetErrorPrefix(char * /* void */
+     extern void uSetErrorPrefix(const char * /* void */
     );
 
      extern void uFinishUp(void);
@@ -171,9 +171,9 @@ uInformation(const char * /* s */ , ...
 
 extern unsigned int DEBUG_VAR;
 
-extern void uDebug(char *, ...)  _X_ATTRIBUTE_PRINTF(1, 2);
+extern void uDebug(const char *, ...)  _X_ATTRIBUTE_PRINTF(1, 2);
 
-extern Boolean uSetDebugFile(char *name);
+extern Boolean uSetDebugFile(const char *name);
 
 extern int uDebugIndentLevel;
 

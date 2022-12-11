@@ -208,8 +208,8 @@ ReportMultipleDefs(char *type, char *field, char *name)
 /***====================================================================***/
 
 Bool
-UseNewField(unsigned field,
-            CommonInfo * oldDefs, CommonInfo * newDefs, unsigned *pCollide)
+UseNewField(unsigned field, const CommonInfo *oldDefs,
+            const CommonInfo *newDefs, unsigned *pCollide)
 {
     Bool useNew;
 
@@ -234,8 +234,8 @@ UseNewField(unsigned field,
 
 #if 0
 static Bool
-MergeNewField(unsigned field,
-              CommonInfo * oldDefs, CommonInfo * newDefs, unsigned *pCollide)
+MergeNewField(unsigned field, const CommonInfo *oldDefs,
+            const CommonInfo *newDefs, unsigned *pCollide)
 {
     if ((oldDefs->defined & field) && (newDefs->defined & field))
     {

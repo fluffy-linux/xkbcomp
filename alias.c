@@ -76,8 +76,8 @@ HandleCollision(AliasInfo * old, AliasInfo * new)
 }
 
 static void
-InitAliasInfo(AliasInfo * info,
-              unsigned merge, unsigned file_id, char *alias, char *real)
+InitAliasInfo(AliasInfo *info, unsigned merge, unsigned file_id,
+              const char *alias, const char *real)
 {
     bzero(info, sizeof(AliasInfo));
     info->def.merge = merge;
@@ -88,8 +88,8 @@ InitAliasInfo(AliasInfo * info,
 }
 
 int
-HandleAliasDef(KeyAliasDef * def,
-               unsigned merge, unsigned file_id, AliasInfo ** info_in)
+HandleAliasDef(const KeyAliasDef *def,
+               unsigned merge, unsigned file_id, AliasInfo **info_in)
 {
     AliasInfo *info;
 

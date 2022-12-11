@@ -77,7 +77,7 @@ ClearVModInfo(VModInfo * info, XkbDescPtr xkb)
  * @param mergeMode Merge strategy (e.g. MergeOverride)
  */
 Bool
-HandleVModDef(VModDef * stmt, unsigned mergeMode, VModInfo * info)
+HandleVModDef(const VModDef *stmt, unsigned mergeMode, VModInfo *info)
 {
     int i, bit, nextFree;
     ExprResult mod;
@@ -239,7 +239,8 @@ FindKeypadVMod(XkbDescPtr xkb)
 }
 
 Bool
-ResolveVirtualModifier(ExprDef * def, ExprResult * val_rtrn, VModInfo * info)
+ResolveVirtualModifier(const ExprDef *def, ExprResult *val_rtrn,
+                       const VModInfo *info)
 {
     XkbNamesPtr names;
 

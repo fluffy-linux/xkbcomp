@@ -128,7 +128,7 @@ ExprCreateBinary(unsigned op, ExprDef * left, ExprDef * right)
 }
 
 KeycodeDef *
-KeycodeCreate(char *name, ExprDef * value)
+KeycodeCreate(const char *name, ExprDef *value)
 {
     KeycodeDef *def;
 
@@ -152,7 +152,7 @@ KeycodeCreate(char *name, ExprDef * value)
 }
 
 KeyAliasDef *
-KeyAliasCreate(char *alias, char *real)
+KeyAliasCreate(const char *alias, const char *real)
 {
     KeyAliasDef *def;
 

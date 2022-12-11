@@ -36,8 +36,8 @@ typedef struct _CommonInfo
 } CommonInfo;
 
 extern Bool UseNewField(unsigned /* field */ ,
-                        CommonInfo * /* oldDefs */ ,
-                        CommonInfo * /* newDefs */ ,
+                        const CommonInfo * /* oldDefs */ ,
+                        const CommonInfo * /* newDefs */ ,
                         unsigned *      /* pCollide */
     );
 
