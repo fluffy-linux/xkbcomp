@@ -67,7 +67,9 @@
 #define	INPUT_XKB	1
 #define	INPUT_XKM	2
 
+#ifdef DEBUG
 unsigned int debugFlags;
+#endif
 
 static const char *fileTypeExt[] = {
     "XXX",
@@ -905,7 +907,9 @@ main(int argc, char *argv[])
     Status status;
 
     scan_set_file(stdin);
+#ifdef DEBUG
     uSetDebugFile(NullString);
+#endif
     uSetErrorFile(NullString);
 
     XkbInitIncludePath();

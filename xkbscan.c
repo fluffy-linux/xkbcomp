@@ -36,7 +36,9 @@
 #include "utils.h"
 #include "parseutils.h"
 
+#ifdef DEBUG
 unsigned int scanDebug;
+#endif
 
 static FILE *yyin;
 

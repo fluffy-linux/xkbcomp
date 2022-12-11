@@ -164,23 +164,22 @@ uInformation(const char * /* s */ , ...
 
 /***====================================================================***/
 
+#ifdef DEBUG
 #ifndef DEBUG_VAR
 #define	DEBUG_VAR	debugFlags
 #endif
 
-extern
-     unsigned int DEBUG_VAR;
+extern unsigned int DEBUG_VAR;
 
-     extern void uDebug(char * /* s  */ , ...
-    ) _X_ATTRIBUTE_PRINTF(1, 2);
+extern void uDebug(char *, ...)  _X_ATTRIBUTE_PRINTF(1, 2);
 
-     extern Boolean uSetDebugFile(char *name);
+extern Boolean uSetDebugFile(char *name);
 
-     extern int uDebugIndentLevel;
+extern int uDebugIndentLevel;
 
 #define	uDebugIndent(l)		(uDebugIndentLevel+=(l))
 #define	uDebugOutdent(l)	(uDebugIndentLevel-=(l))
-#ifdef DEBUG
+
 #define	uDEBUG(f,s)		{ if (DEBUG_VAR&(f)) uDebug(s);}
 #define	uDEBUG1(f,s,a)		{ if (DEBUG_VAR&(f)) uDebug(s,a);}
 #define	uDEBUG2(f,s,a,b)	{ if (DEBUG_VAR&(f)) uDebug(s,a,b);}

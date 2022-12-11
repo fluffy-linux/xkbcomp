@@ -55,9 +55,10 @@ uRecalloc(void *old, size_t nOld, size_t nNew, size_t itemSize)
 
 
 /***====================================================================***/
-/***			PRINT FUNCTIONS					***/
+/***			DEBUG FUNCTIONS					***/
 /***====================================================================***/
 
+#ifdef DEBUG
 static FILE *uDebugFile = NULL;
 int uDebugIndentLevel = 0;
 static const int uDebugIndentSize = 4;
@@ -96,6 +97,7 @@ uDebug(char *s, ...)
     va_end(args);
     fflush(uDebugFile);
 }
+#endif
 
 /***====================================================================***/
 
