@@ -174,10 +174,6 @@ extern
      extern void uDebug(char * /* s  */ , ...
     ) _X_ATTRIBUTE_PRINTF(1, 2);
 
-     extern void uDebugNOI(     /* no indent */
-                              char * /* s  */ , ...
-    ) _X_ATTRIBUTE_PRINTF(1, 2);
-
      extern Boolean uSetDebugFile(char *name);
 
      extern int uDebugIndentLevel;
@@ -191,12 +187,6 @@ extern
 #define	uDEBUG3(f,s,a,b,c)	{ if (DEBUG_VAR&(f)) uDebug(s,a,b,c);}
 #define	uDEBUG4(f,s,a,b,c,d)	{ if (DEBUG_VAR&(f)) uDebug(s,a,b,c,d);}
 #define	uDEBUG5(f,s,a,b,c,d,e)	{ if (DEBUG_VAR&(f)) uDebug(s,a,b,c,d,e);}
-#define	uDEBUG_NOI(f,s)		{ if (DEBUG_VAR&(f)) uDebug(s);}
-#define	uDEBUG_NOI1(f,s,a)	{ if (DEBUG_VAR&(f)) uDebugNOI(s,a);}
-#define	uDEBUG_NOI2(f,s,a,b)	{ if (DEBUG_VAR&(f)) uDebugNOI(s,a,b);}
-#define	uDEBUG_NOI3(f,s,a,b,c)	{ if (DEBUG_VAR&(f)) uDebugNOI(s,a,b,c);}
-#define	uDEBUG_NOI4(f,s,a,b,c,d) { if (DEBUG_VAR&(f)) uDebugNOI(s,a,b,c,d);}
-#define	uDEBUG_NOI5(f,s,a,b,c,d,e) { if (DEBUG_VAR&(f)) uDebugNOI(s,a,b,c,d,e);}
 #else
 #define	uDEBUG(f,s)
 #define	uDEBUG1(f,s,a)
@@ -204,12 +194,6 @@ extern
 #define	uDEBUG3(f,s,a,b,c)
 #define	uDEBUG4(f,s,a,b,c,d)
 #define	uDEBUG5(f,s,a,b,c,d,e)
-#define	uDEBUG_NOI(f,s)
-#define	uDEBUG_NOI1(f,s,a)
-#define	uDEBUG_NOI2(f,s,a,b)
-#define	uDEBUG_NOI3(f,s,a,b,c)
-#define	uDEBUG_NOI4(f,s,a,b,c,d)
-#define	uDEBUG_NOI5(f,s,a,b,c,d,e)
 #endif
 
 #endif /* UTILS_H */

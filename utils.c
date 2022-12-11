@@ -97,17 +97,6 @@ uDebug(char *s, ...)
     fflush(uDebugFile);
 }
 
-void
-uDebugNOI(char *s, ...)
-{
-    va_list args;
-
-    va_start(args, s);
-    vfprintf(uDebugFile, s, args);
-    va_end(args);
-    fflush(uDebugFile);
-}
-
 /***====================================================================***/
 
 static FILE *errorFile = NULL;
