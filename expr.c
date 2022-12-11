@@ -208,6 +208,7 @@ RadioLookup(XPointer priv,
     return True;
 }
 
+#if 0
 static int
 TableLookup(XPointer priv,
             Atom elem, Atom field, unsigned type, ExprResult * val_rtrn)
@@ -233,6 +234,7 @@ TableLookup(XPointer priv,
     priv = (XPointer) tbl->entries;
     return SimpleLookup(priv, (Atom) None, field, type, val_rtrn);
 }
+#endif
 
 static LookupEntry modIndexNames[] = {
     {"shift", ShiftMapIndex},
@@ -285,6 +287,7 @@ LookupModMask(XPointer priv,
     return True;
 }
 
+#if 0
 int
 ExprResolveModIndex(ExprDef * expr,
                     ExprResult * val_rtrn,
@@ -361,6 +364,7 @@ ExprResolveModIndex(ExprDef * expr,
     }
     return ok;
 }
+#endif
 
 int
 ExprResolveModMask(ExprDef * expr,

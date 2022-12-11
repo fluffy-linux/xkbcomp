@@ -519,6 +519,7 @@ KeyDeclCreate(char *name, ExprDef * expr)
     return key;
 }
 
+#if 0
 KeyDef *
 KeyDeclMerge(KeyDef * into, KeyDef * from)
 {
@@ -528,6 +529,7 @@ KeyDeclMerge(KeyDef * into, KeyDef * from)
     free(from);
     return into;
 }
+#endif
 
 RowDef *
 RowDeclCreate(KeyDef * keys)
