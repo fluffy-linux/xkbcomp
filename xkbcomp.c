@@ -35,10 +35,6 @@
 #include <unistd.h>
 /* end BR */
 
-#if defined(sgi)
-#include <malloc.h>
-#endif
-
 #define	DEBUG_VAR debugFlags
 #include "xkbcomp.h"
 #include <stdlib.h>

@@ -77,10 +77,6 @@ SOFTWARE.
 #include <sys/stat.h>
 #include <X11/keysym.h>
 
-#if defined(sgi)
-#include <malloc.h>
-#endif
-
 #define	DEBUG_VAR listingDebug
 #include "xkbcomp.h"
 #include <stdlib.h>
