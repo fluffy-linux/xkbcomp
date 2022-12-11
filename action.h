@@ -79,8 +79,6 @@ extern int SetActionField(XkbDescPtr /* xkb */ ,
                           ActionInfo ** /* info_rtrn */
     );
 
-extern void ActionsInit(void);
-
 extern LookupEntry ctrlNames[];
 
 #endif /* ACTION_H */

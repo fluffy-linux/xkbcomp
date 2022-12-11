@@ -163,7 +163,7 @@ AddMapOnly(char *map)
     return 1;
 }
 
-int
+static int
 AddListing(char *file, char *map)
 {
     if (nListed >= szListing)

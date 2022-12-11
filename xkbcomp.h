@@ -110,7 +110,6 @@ typedef struct _ParseCommon
 #define	CreateKeyNames(x)	((x)->flags&AutoKeyNames)
 
 extern unsigned warningLevel;
-extern unsigned optionalParts;
 
 typedef struct _IncludeStmt
 {
@@ -377,13 +376,8 @@ extern Bool CompileSymbols(XkbFile * /* file */ ,
 #define	WantFullNames	(1<<3)
 #define	ListRecursive	(1<<4)
 
-extern char *rootDir;
 extern unsigned verboseLevel;
 extern unsigned dirsToStrip;
-
-extern Bool AddListing(char * /* file */ ,
-                       char *   /* map */
-    );
 
 extern Bool AddMatchingFiles(char *     /* head_in */
     );

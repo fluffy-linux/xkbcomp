@@ -180,9 +180,8 @@ extern
 
      extern Boolean uSetDebugFile(char *name);
 
-     extern FILE *uDebugFile;
      extern int uDebugIndentLevel;
-     extern int uDebugIndentSize;
+
 #define	uDebugIndent(l)		(uDebugIndentLevel+=(l))
 #define	uDebugOutdent(l)	(uDebugIndentLevel-=(l))
 #ifdef DEBUG

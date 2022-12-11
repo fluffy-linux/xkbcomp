@@ -226,7 +226,7 @@ UseNewField(unsigned field,
     return useNew;
 }
 
-Bool
+static Bool
 MergeNewField(unsigned field,
               CommonInfo * oldDefs, CommonInfo * newDefs, unsigned *pCollide)
 {

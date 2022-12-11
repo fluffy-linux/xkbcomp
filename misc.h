@@ -41,12 +41,6 @@ extern Bool UseNewField(unsigned /* field */ ,
                         unsigned *      /* pCollide */
     );
 
-extern Bool MergeNewField(unsigned /* field */ ,
-                          CommonInfo * /* oldDefs */ ,
-                          CommonInfo * /* newDefs */ ,
-                          unsigned *    /* pCollide */
-    );
-
 extern XPointer ClearCommonInfo(CommonInfo *    /* cmn */
     );
 

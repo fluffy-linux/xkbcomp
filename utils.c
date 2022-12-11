@@ -58,9 +58,9 @@ uRecalloc(void *old, size_t nOld, size_t nNew, size_t itemSize)
 /***			PRINT FUNCTIONS					***/
 /***====================================================================***/
 
-FILE *uDebugFile = NULL;
+static FILE *uDebugFile = NULL;
 int uDebugIndentLevel = 0;
-int uDebugIndentSize = 4;
+static const int uDebugIndentSize = 4;
 
 Boolean
 uSetDebugFile(char *name)

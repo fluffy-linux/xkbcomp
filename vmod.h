@@ -53,13 +53,6 @@ extern Bool ApplyVModDefs(VModInfo * /* info */ ,
                           XkbDescPtr    /* xkb */
     );
 
-extern int LookupVModIndex(XPointer /* priv */ ,
-                           Atom /* elem */ ,
-                           Atom /* field */ ,
-                           unsigned /* type */ ,
-                           ExprResult * /* val_rtrn */
-    );
-
 extern int LookupVModMask(XPointer /* priv */ ,
                           Atom /* elem */ ,
                           Atom /* field */ ,

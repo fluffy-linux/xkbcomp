@@ -175,7 +175,7 @@ XkbAddDefaultDirectoriesToPath(void)
 /**
  * Remove all entries from the global includePath.
  */
-void
+static void
 XkbClearIncludePath(void)
 {
     if (szPath > 0)

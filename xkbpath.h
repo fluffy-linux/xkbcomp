@@ -29,8 +29,6 @@
 
 extern Bool XkbInitIncludePath(void);
 
-extern void XkbClearIncludePath(void);
-
 extern void XkbAddDefaultDirectoriesToPath(void);
 
 extern Bool XkbAddDirectoryToPath(const char *  /* dir */
