@@ -494,5 +494,9 @@ GenerateListing(const char *out_name)
         }
         warningLevel = oldWarningLevel;
     }
+    if (outFile != stdout)
+    {
+        fclose(outFile);
+    }
     return 1;
 }
