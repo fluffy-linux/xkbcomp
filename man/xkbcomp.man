@@ -1,5 +1,5 @@
 .\"
-.TH XKBCOMP 1 2025-03-31 __xorgversion__
+.TH XKBCOMP 1 2025-03-31 @xorgversion@
 .SH NAME
 xkbcomp \- compile XKB keyboard description
 .SH SYNOPSIS
@@ -67,7 +67,7 @@ Specifies top-level directories to be searched for files included by the
 keymap description.
 After all directories specified by \fB\-I\fP options have been searched,
 the current directory and finally, the default
-xkb directory __xkbconfigroot__ will be searched.
+xkb directory @xkbconfigroot@ will be searched.
 .sp
 To prevent the current and default directories from being searched,
 use the \fB\-I\fP option alone (i.e. without a directory),
@@ -121,7 +121,7 @@ Generate a source description of the keyboard as output (.xkb extension).
 Generate a compiled keymap file as output (.xkm extension).
 .SH "SEE ALSO"
 .BR setxkbmap (1),
-.BR X (__miscmansuffix__),
-.BR xkeyboard\-config (__miscmansuffix__)
+.BR X (@miscmansuffix@),
+.BR xkeyboard\-config (@miscmansuffix@)
 .SH AUTHOR
 Erik Fortune, Silicon Graphics
