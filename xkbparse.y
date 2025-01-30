@@ -141,7 +141,8 @@ unsigned int parseDebug;
 %type <sval>	FieldSpec Ident Element String
 %type <any>	DeclList Decl
 %type <expr>	OptExprList ExprList Expr Term Lhs Terminal ArrayInit
-%type <expr>	OptKeySymList StrictKeySymList KeySymList Action ActionList Coord CoordList
+%type <expr>	OptKeySymList StrictKeySymList KeySymList
+%type <expr>    Action Actions StrictActionList ActionList Coord CoordList
 %type <var>	VarDecl VarDeclList SymbolsBody SymbolsVarDecl
 %type <vmod>	VModDecl VModDefList VModDef
 %type <interp>	InterpretDecl InterpretMatch
@@ -627,20 +628,52 @@ Term		:	MINUS Term
 			{ $$= $1; }
 		|	FieldSpec OPAREN OptExprList CPAREN %prec OPAREN
 			{ $$= ActionCreate($1,$3); }
+		|	Actions
+			{ $$= $1; }
 		|	Terminal
 			{ $$= $1; }
 		|	OPAREN Expr CPAREN
 			{ $$= $2; }
 		;
 
-ActionList	:	ActionList COMMA Action
+/* Disallow multi-actions per level */
+StrictActionList :	StrictActionList COMMA Action
 			{ $$= (ExprDef *)AppendStmt(&$1->common,&$3->common); }
 		|	Action
 			{ $$= $1; }
 		;
 
+/* Parse multi-actions per level, but discard them */
+ActionList	:	ActionList COMMA Action
+			{ $$= (ExprDef *)AppendStmt(&$1->common,&$3->common); }
+		|	ActionList COMMA Actions
+			{ $$= (ExprDef *)AppendStmt(&$1->common,&$3->common); }
+		|	Action
+			{ $$= $1; }
+		|	Actions
+			{ $$= $1; }
+		;
+
 Action		:	FieldSpec OPAREN OptExprList CPAREN
 			{ $$= ActionCreate($1,$3); }
+		;
+
+/* Multiple actions per level is an extension to XKB from libxkbcommon and is
+ * not supported by X11 due to the protocol’s limitations. However, xkbcomp is
+ * also used by Xwayland, which should support a libxkbcommon-compatible keymap
+ * format (see wl_keyboard::keymap_format::xkb_v1). So parse the actions list to
+ * validate the syntax but then discard it and print a warning. */
+Actions		:	OBRACE StrictActionList CBRACE
+			{
+			    yyerror("Multiple actions per level is not "
+			            "supported; list replaced by NoAction()");
+			    // TODO: properly free actions list
+			    free($2);
+			    $$= ActionCreate(
+			        XkbInternAtom(NULL, "NoAction", False),
+			        NULL
+			    );
+			}
 		;
 
 Lhs		:	FieldSpec
