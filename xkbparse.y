@@ -137,10 +137,10 @@ unsigned int parseDebug;
 %type <ival>	Number Integer Float SignedNumber
 %type <uval>	XkbCompositeType FileType MergeMode OptMergeMode
 %type <uval>	DoodadType Flag Flags OptFlags
-%type <str>	KeyName MapName OptMapName KeySym
+%type <str>	KeyName MapName OptMapName KeySym KeySyms
 %type <sval>	FieldSpec Ident Element String
 %type <any>	DeclList Decl
-%type <expr>	OptExprList ExprList Expr Term Lhs Terminal ArrayInit KeySyms
+%type <expr>	OptExprList ExprList Expr Term Lhs Terminal ArrayInit
 %type <expr>	OptKeySymList StrictKeySymList KeySymList Action ActionList Coord CoordList
 %type <var>	VarDecl VarDeclList SymbolsBody SymbolsVarDecl
 %type <vmod>	VModDecl VModDefList VModDef
@@ -721,15 +721,15 @@ StrictKeySymList :	StrictKeySymList COMMA KeySym
 			{ $$= CreateKeysymList($1); }
 		;
 
-/* Parse multi-keysyms per level (libxkbcommon extension), but discard them */
+/* Parse multi-keysyms per level, but discard them */
 KeySymList	:	KeySymList COMMA KeySym
 			{ $$= AppendKeysymList($1,$3); }
 		|	KeySymList COMMA KeySyms
-			{ $$= AppendKeysymList($1,strdup("NoSymbol")); }
+			{ $$= AppendKeysymList($1,$3); }
 		|	KeySym
 			{ $$= CreateKeysymList($1); }
 		|	KeySyms
-			{ $$= CreateKeysymList(strdup("NoSymbol")); }
+			{ $$= CreateKeysymList($1); }
 		;
 
 KeySym		:	IDENT		{ $$= strdup(scanBuf); }
@@ -741,8 +741,19 @@ KeySym		:	IDENT		{ $$= strdup(scanBuf); }
 			}
 		;
 
+/* Multiple keysyms per level is an extension to XKB from libxkbcommon and is
+ * not supported by X11 due to the protocol’s limitations. However, xkbcomp is
+ * also used by Xwayland, which should support a libxkbcommon-compatible keymap
+ * format (see wl_keyboard::keymap_format::xkb_v1). So parse the keysym list to
+ * validate the syntax but then discard it and print a warning. */
 KeySyms		:	OBRACE StrictKeySymList CBRACE
-			{ $$= $2; }
+			{
+			    yyerror("Multiple keysyms per level is not "
+			            "supported; list replaced by NoSymbol");
+			    free($2->value.list.syms);
+			    free($2);
+			    $$= strdup("NoSymbol");
+			}
 		;
 
 SignedNumber	:	MINUS Number	{ $$= -$2; }
