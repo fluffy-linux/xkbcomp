@@ -1,12 +1,11 @@
 .\"
-.TH XKBCOMP 1 __xorgversion__
+.TH XKBCOMP 1 2025-03-31 __xorgversion__
 .SH NAME
 xkbcomp \- compile XKB keyboard description
 .SH SYNOPSIS
 .B xkbcomp
 .RI [ option "] " source " [" destination ]
 .SH DESCRIPTION
-.PP
 The
 .B xkbcomp
 keymap compiler converts a description of an XKB keymap into one of several
