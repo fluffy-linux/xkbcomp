@@ -685,7 +685,7 @@ SetMapEntry(KeyTypeInfo *type, XkbDescPtr xkb,
     if ((rtrn.ival < 1) || (rtrn.ival > XkbMaxShiftLevel + 1))
     {
         ERROR("Shift level %d out of range (1..%d) in key type %s\n",
-               XkbMaxShiftLevel + 1, rtrn.ival, TypeTxt(type));
+               rtrn.ival, XkbMaxShiftLevel + 1, TypeTxt(type));
         ACTION("Ignoring illegal definition of map[%s]\n",
                 MapEntryTxt(type, xkb, &entry));
         return False;
