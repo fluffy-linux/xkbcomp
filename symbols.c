@@ -414,6 +414,17 @@ MergeKeyGroups(SymbolsInfo * info,
             {
                 resultActs[i] = *fromAct;
             }
+            else if (toAct == NULL && fromAct == NULL)
+            {
+                /*
+                 * May happen with e.g.:
+                 *
+                 *     key <> { [a, A] }; key <> { [NoAction()] };
+                 * or:
+                 *     key <> { [NoAction()] }; augment key <> { [a, A] };
+                 */
+                resultActs[i].type = XkbSA_NoAction;
+            }
             else
             {
                 XkbAction *use, *ignore;
