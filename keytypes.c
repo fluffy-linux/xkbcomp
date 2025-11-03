@@ -224,8 +224,9 @@ NextKeyType(KeyTypesInfo * info)
     {
         type->defs.fileID = info->fileID;
         type->dpy = info->dpy;
-        info->types = (KeyTypeInfo *) AddCommonInfo(&info->types->defs,
-                                                    (CommonInfo *) type);
+        info->types = (KeyTypeInfo *)
+            AddCommonInfo((info->types ? &info->types->defs : NULL),
+                          (CommonInfo *) type);
         info->nTypes++;
     }
     return type;
@@ -569,8 +570,9 @@ AddPreserve(XkbDescPtr xkb,
     }
     *old = *new;
     old->matchingMapIndex = -1;
-    type->preserve =
-        (PreserveInfo *) AddCommonInfo(&type->preserve->defs, &old->defs);
+    type->preserve = (PreserveInfo *)
+        AddCommonInfo((type->preserve ? &type->preserve->defs : NULL),
+                      &old->defs);
     return True;
 }
 

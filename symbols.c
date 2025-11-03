@@ -697,8 +697,9 @@ AddModMapEntry(SymbolsInfo * info, ModMapEntry * new)
         return False;
     }
     *mm = *new;
-    mm->defs.next = &info->modMap->defs;
-    info->modMap = mm;
+    info->modMap = (ModMapEntry *)
+        AddCommonInfo((info->modMap ? &info->modMap->defs : NULL),
+                      &mm->defs);
     return True;
 }
 
