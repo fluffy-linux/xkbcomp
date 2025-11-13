@@ -141,7 +141,7 @@ unsigned int parseDebug;
 %type <sval>	FieldSpec Ident Element String
 %type <any>	DeclList Decl
 %type <expr>	OptExprList ExprList Expr Term Lhs Terminal ArrayInit KeySyms
-%type <expr>	OptKeySymList KeySymList Action ActionList Coord CoordList
+%type <expr>	OptKeySymList StrictKeySymList KeySymList Action ActionList Coord CoordList
 %type <var>	VarDecl VarDeclList SymbolsBody SymbolsVarDecl
 %type <vmod>	VModDecl VModDefList VModDef
 %type <interp>	InterpretDecl InterpretMatch
@@ -714,6 +714,14 @@ OptKeySymList	:	KeySymList			{ $$= $1; }
 		|					{ $$= NULL; }
 		;
 
+/* Disallow multi-keysyms per level */
+StrictKeySymList :	StrictKeySymList COMMA KeySym
+			{ $$= AppendKeysymList($1,$3); }
+		|	KeySym
+			{ $$= CreateKeysymList($1); }
+		;
+
+/* Parse multi-keysyms per level (libxkbcommon extension), but discard them */
 KeySymList	:	KeySymList COMMA KeySym
 			{ $$= AppendKeysymList($1,$3); }
 		|	KeySymList COMMA KeySyms
@@ -733,7 +741,7 @@ KeySym		:	IDENT		{ $$= strdup(scanBuf); }
 			}
 		;
 
-KeySyms		:	OBRACE KeySymList CBRACE
+KeySyms		:	OBRACE StrictKeySymList CBRACE
 			{ $$= $2; }
 		;
 
