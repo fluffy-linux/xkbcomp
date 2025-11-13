@@ -182,7 +182,7 @@ xkbcomp = executable(
     'xkbpath.h',
     'xkbscan.c',
     include_directories: include_directories('.'),
-    dependencies: [x11_dep, xkbfile_dep, xproto_dep],
+    dependencies: [xkbfile_dep, x11_dep, xproto_dep],
     install: true,
     install_dir: join_paths(get_option('prefix'), get_option('bindir')),
 )
