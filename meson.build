@@ -26,7 +26,7 @@ project(
     'xkbcomp',
     'c',
     default_options: ['buildtype=debugoptimized', 'c_std=gnu99'],
-    version: '1.4.7',
+    version: '1.5.0',
     license: 'HPND',
     license_files: 'COPYING',
     meson_version: '>= 1.1.0',
