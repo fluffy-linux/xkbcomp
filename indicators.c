@@ -475,7 +475,7 @@ BindIndicators(XkbFileInfo * result,
                         {
                             xkb->names->indicators[i] = led->name;
                             led->indicator = i + 1;
-                            xkb->indicators->phys_indicators &= ~(1 << i);
+                            xkb->indicators->phys_indicators &= ~(1UL << i);
                             break;
                         }
                     }
