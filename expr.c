@@ -1040,7 +1040,7 @@ ExprResolveMask(const ExprDef *expr, ExprResult *val_rtrn,
         break;
     case OpInvert:
         left = expr->value.child;
-        if (ExprResolveInteger(left, &leftRtrn, lookup, lookupPriv))
+        if (ExprResolveMask(left, &leftRtrn, lookup, lookupPriv))
         {
             val_rtrn->ival = ~leftRtrn.ival;
             return True;
@@ -1050,10 +1050,10 @@ ExprResolveMask(const ExprDef *expr, ExprResult *val_rtrn,
     case OpNegate:
     case OpNot:
         left = expr->value.child;
-        if (ExprResolveInteger(left, &leftRtrn, lookup, lookupPriv))
+        if (ExprResolveMask(left, &leftRtrn, lookup, lookupPriv))
         {
             ERROR("The %s operator cannot be used with a mask\n",
-                   (expr->op == OpNegate ? "-" : "!"));
+                   exprOpText(expr->op));
         }
         return False;
     default:
