@@ -272,7 +272,7 @@ LookupModMask(XPointer priv,
     if (str == NULL)
         return False;
     if (uStrCaseCmp(str, "all") == 0)
-        val_rtrn->uval = 0xff;
+        val_rtrn->uval = XkbAllModifiersMask;
     else if (uStrCaseCmp(str, "none") == 0)
         val_rtrn->uval = 0;
     else if (LookupModIndex(priv, elem, field, type, val_rtrn))

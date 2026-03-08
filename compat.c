@@ -334,7 +334,7 @@ leave:      ERROR("Illegal modifier predicate \"%s\"\n",
         if ((pred_txt) && (uStrCaseCmp(pred_txt, "any") == 0))
         {
             *pred_rtrn = XkbSI_AnyOf;
-            *mods_rtrn = 0xff;
+            *mods_rtrn = XkbAllModifiersMask;
             return True;
         }
     }
