@@ -206,7 +206,9 @@ LookupVModIndex(XPointer priv,
 
 /**
  * Get the mask for the given modifier and set val_rtrn.uval to the mask.
- * Note that the mask returned is always > 512.
+ * Note that on success the written mask is always:
+ * - greater than or equal to: (1U << XkbNumModifiers) = 0x100
+ * - less than: (1U << (XkbNumModifiers + XkbNumVirtualMods)) = 0x1000000
  *
  * @param priv Pointer to xkb data structure.
  * @param val_rtrn Set to the mask returned.
@@ -220,8 +222,7 @@ LookupVModMask(XPointer priv,
 {
     if (LookupVModIndex(priv, elem, field, type, val_rtrn))
     {
-        unsigned ndx = val_rtrn->uval;
-        val_rtrn->uval = (1U << (XkbNumModifiers + ndx));
+        val_rtrn->uval = ModEncodeVirtual(val_rtrn->uval);
         return True;
     }
     return False;

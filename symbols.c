@@ -1168,7 +1168,7 @@ SetSymbolsField(KeyInfo *key, XkbDescPtr xkb, const char *field,
         ok = ExprResolveModMask(value, &tmp, LookupVModMask, (XPointer) xkb);
         if (ok)
         {
-            key->vmodmap = (tmp.uval >> 8);
+            key->vmodmap = ModsDecodeVirtual(tmp.uval);
             key->defs.defined |= _Key_VModMap;
         }
         else
@@ -2188,7 +2188,7 @@ CopyModMapDef(XkbFileInfo * result, ModMapEntry * entry)
         }
         return False;
     }
-    xkb->map->modmap[kc] |= (1U << entry->modifier);
+    xkb->map->modmap[kc] |= ModEncodeReal(entry->modifier);
     return True;
 }
 

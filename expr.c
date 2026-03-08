@@ -276,7 +276,7 @@ LookupModMask(XPointer priv,
     else if (uStrCaseCmp(str, "none") == 0)
         val_rtrn->uval = 0;
     else if (LookupModIndex(priv, elem, field, type, val_rtrn))
-        val_rtrn->uval = (1U << val_rtrn->uval);
+        val_rtrn->uval = ModEncodeReal(val_rtrn->uval);
     else if (priv != NULL)
     {
         LookupPriv *lpriv = (LookupPriv *) priv;
@@ -369,6 +369,16 @@ ExprResolveModIndex(const ExprDef *expr,
 }
 #endif
 
+/**
+ * Resolve an expression to a modifier mask: real modifiers in bits 0-7,
+ * virtual modifiers (only if `lookup` is provided) in bits 8-23.
+ *
+ * The result is *not* sanitized and may contain bits outside of that
+ * range (e.g. from the `~` operator: ~Shift is 0xfffffffe, not 0xfe).
+ * Callers must use `ModsDecodeReal()` and `ModsDecodeVirtual()` to
+ * extract the real and virtual modifiers, respectively, and must not
+ * use `val_rtrn->uval` directly.
+ */
 int
 ExprResolveModMask(const ExprDef *expr, ExprResult *val_rtrn,
                    IdentLookupFunc lookup, XPointer lookupPriv)

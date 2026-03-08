@@ -425,8 +425,8 @@ HandleSetLatchMods(XkbDescPtr xkb, XkbAnyAction *action, unsigned field,
         if (CheckModifierField(xkb, action->type, value, &t1, &t2))
         {
             act->flags = t1;
-            act->real_mods = act->mask = (t2 & 0xff);
-            t2 = (t2 >> 8) & 0xffff;
+            act->real_mods = act->mask = ModsDecodeReal(t2);
+            t2 = ModsDecodeVirtual(t2);
             XkbSetModActionVMods(act, t2);
             return True;
         }
@@ -470,8 +470,8 @@ HandleLockMods(XkbDescPtr xkb, XkbAnyAction *action, unsigned field,
         if (CheckModifierField(xkb, action->type, value, &t1, &t2))
         {
             act->flags = t1;
-            act->real_mods = act->mask = (t2 & 0xff);
-            t2 = (t2 >> 8) & 0xffff;
+            act->real_mods = act->mask = ModsDecodeReal(t2);
+            t2 = ModsDecodeVirtual(t2);
             XkbSetModActionVMods(act, t2);
             return True;
         }
@@ -815,8 +815,8 @@ HandleISOLock(XkbDescPtr xkb,  XkbAnyAction *action, unsigned field,
         if (CheckModifierField(xkb, action->type, value, &flags, &mods))
         {
             act->flags = flags & (~XkbSA_ISODfltIsGroup);
-            act->real_mods = act->mask = (mods & 0xff);
-            mods = (mods >> 8) & 0xffff;
+            act->real_mods = act->mask = ModsDecodeReal(mods);
+            mods = ModsDecodeVirtual(mods);
             XkbSetModActionVMods(act, mods);
             return True;
         }
@@ -1096,13 +1096,13 @@ HandleRedirectKey(XkbDescPtr xkb, XkbAnyAction *action, unsigned field,
         {
             unsigned vmods, vmask;
 
-            act->mods_mask |= (t2 & 0xff);
+            act->mods_mask |= ModsDecodeReal(t2);
             if (field == F_Modifiers)
-                act->mods |= (t2 & 0xff);
+                act->mods |= ModsDecodeReal(t2);
             else
-                act->mods &= ~(t2 & 0xff);
+                act->mods &= ~ModsDecodeReal(t2);
 
-            t2 = (t2 >> 8) & 0xffff;
+            t2 = ModsDecodeVirtual(t2);
             vmods = XkbSARedirectVMods(act);
             vmask = XkbSARedirectVModsMask(act);
             vmask |= t2;

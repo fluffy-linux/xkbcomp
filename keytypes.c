@@ -660,8 +660,8 @@ SetMapEntry(KeyTypeInfo *type, XkbDescPtr xkb,
         return ReportTypeShouldBeArray(type, "map entry");
     if (!ExprResolveModMask(arrayNdx, &rtrn, LookupVModMask, (XPointer) xkb))
         return ReportTypeBadType(type, "map entry", "modifier mask");
-    entry.mods.real_mods = rtrn.uval & 0xff;      /* modifiers < 512 */
-    entry.mods.vmods = (rtrn.uval >> 8) & 0xffff; /* modifiers > 512 */
+    entry.mods.real_mods = ModsDecodeReal(rtrn.uval);
+    entry.mods.vmods = ModsDecodeVirtual(rtrn.uval);
     if ((entry.mods.real_mods & (~type->mask)) ||
         ((entry.mods.vmods & (~type->vmask)) != 0))
     {
@@ -709,8 +709,8 @@ SetPreserve(KeyTypeInfo *type, XkbDescPtr xkb,
         return ReportTypeBadType(type, "preserve entry", "modifier mask");
     new.defs = type->defs;
     new.defs.next = NULL;
-    new.indexMods = rtrn.uval & 0xff;
-    new.indexVMods = (rtrn.uval >> 8) & 0xffff;
+    new.indexMods = ModsDecodeReal(rtrn.uval);
+    new.indexVMods = ModsDecodeVirtual(rtrn.uval);
     if ((new.indexMods & (~type->mask)) || (new.indexVMods & (~type->vmask)))
     {
         if (warningLevel > 0)
@@ -732,8 +732,8 @@ SetPreserve(KeyTypeInfo *type, XkbDescPtr xkb,
                 PreserveIndexTxt(type, xkb, &new), TypeTxt(type));
         return False;
     }
-    new.preMods = rtrn.uval & 0xff;
-    new.preVMods = (rtrn.uval >> 16) & 0xffff;
+    new.preMods = ModsDecodeReal(rtrn.uval);
+    new.preVMods = ModsDecodeVirtual(rtrn.uval);
     if ((new.preMods & (~new.indexMods))
         || (new.preVMods & (~new.indexVMods)))
     {
@@ -867,8 +867,8 @@ SetKeyTypeField(KeyTypeInfo * type, XkbDescPtr xkb, const char *field,
             ACTION("Key type definition ignored\n");
             return False;
         }
-        mods = tmp.uval & 0xff; /* core mods */
-        vmods = (tmp.uval >> 8) & 0xffff; /* xkb virtual mods */
+        mods = ModsDecodeReal(tmp.uval);
+        vmods = ModsDecodeVirtual(tmp.uval);
         if (type->defs.defined & _KT_Mask)
         {
             WARN("Multiple modifier mask definitions for key type %s\n",

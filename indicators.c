@@ -214,8 +214,8 @@ SetIndicatorMapField(LEDInfo *led, XkbDescPtr xkb, const char *field,
         if (!ExprResolveModMask(value, &rtrn, LookupVModMask, (XPointer) xkb))
             return ReportIndicatorBadType(xkb->dpy, led, field,
                                           "modifier mask");
-        led->real_mods = rtrn.uval & 0xff;
-        led->vmods = (rtrn.uval >> 8) & 0xff;
+        led->real_mods = ModsDecodeReal(rtrn.uval);
+        led->vmods = ModsDecodeVirtual(rtrn.uval);
         led->defs.defined |= _LED_Mods;
     }
     else if (uStrCaseCmp(field, "groups") == 0)

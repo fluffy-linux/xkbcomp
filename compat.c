@@ -290,7 +290,7 @@ AddGroupCompat(CompatInfo *info, unsigned group, const GroupCompatInfo *newGC)
 
 static Bool
 ResolveStateAndPredicate(const ExprDef *expr,
-                         unsigned *pred_rtrn, unsigned *mods_rtrn,
+                         unsigned *pred_rtrn, unsigned char *mods_rtrn,
                          const CompatInfo *info)
 {
     ExprResult result;
@@ -341,7 +341,7 @@ leave:      ERROR("Illegal modifier predicate \"%s\"\n",
 
     if (ExprResolveModMask(expr, &result, NULL, NULL))
     {
-        *mods_rtrn = result.uval;
+        *mods_rtrn = ModsDecodeReal(result.uval);
         return True;
     }
     return False;
@@ -653,7 +653,8 @@ static int
 HandleInterpDef(const InterpDef *def, XkbDescPtr xkb, unsigned merge,
                 CompatInfo *info)
 {
-    unsigned pred, mods;
+    unsigned pred;
+    unsigned char mods;
     SymInterpInfo si;
 
     if (!ResolveStateAndPredicate(def->match, &pred, &mods, info))
@@ -717,8 +718,8 @@ HandleGroupCompatDef(const GroupCompatDef *def,
                 def->group);
         return False;
     }
-    tmp.real_mods = val.uval & 0xff;
-    tmp.vmods = (val.uval >> 8) & 0xffff;
+    tmp.real_mods = ModsDecodeReal(val.uval);
+    tmp.vmods = ModsDecodeVirtual(val.uval);
     tmp.defined = True;
     return AddGroupCompat(info, def->group - 1, &tmp);
 }

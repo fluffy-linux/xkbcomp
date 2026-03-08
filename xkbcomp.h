@@ -341,6 +341,32 @@ typedef struct _XkbFile
     Bool compiled;
 } XkbFile;
 
+static inline unsigned char
+ModEncodeReal(unsigned int idx)
+{
+    return (unsigned char) ((idx < XkbNumModifiers) ? (1U << idx) : 0);
+}
+
+static inline unsigned char
+ModsDecodeReal(unsigned int mask)
+{
+    return (unsigned char) (mask & XkbAllModifiersMask);
+}
+
+static inline unsigned int
+ModEncodeVirtual(unsigned int idx)
+{
+    return (idx < XkbNumVirtualMods)
+        ? (1U << (XkbNumModifiers + idx))
+        : 0;
+}
+
+static inline unsigned short
+ModsDecodeVirtual(unsigned int mask)
+{
+    return (unsigned short) ((mask >> XkbNumModifiers) & XkbAllVirtualModsMask);
+}
+
 extern Bool CompileKeymap(XkbFile * /* file */ ,
                           XkbFileInfo * /* result */ ,
                           unsigned      /* merge */
